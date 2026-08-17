@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swetank — Digital Growth Partner for Local Businesses</title>
+<style>
+  :root{
+    --navy:#132A46;
+    --navy-deep:#0C1D33;
+    --teal:#3FC1B0;
+    --orange:#E8622C;
+    --light:#F4F6F8;
+    --gray:#6B7280;
+    --dark:#1A1A1A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color:var(--dark);
+    background:#fff;
+    line-height:1.5;
+  }
+  a{text-decoration:none; color:inherit;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50; background:rgba(19,42,70,0.97);
+    backdrop-filter:blur(6px);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{color:#fff; font-weight:800; font-size:18px; letter-spacing:0.5px;}
+  .logo span{color:var(--teal);}
+  .nav-links{display:flex; gap:26px;}
+  .nav-links a{color:#C9D3DC; font-size:14px; font-weight:600;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-cta{
+    background:var(--teal); color:var(--navy-deep); padding:9px 18px; border-radius:6px;
+    font-weight:700; font-size:13.5px;
+  }
+
+  /* HERO */
+  header.hero{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff; padding:90px 0 100px 0; position:relative; overflow:hidden;
+  }
+  header.hero:before{
+    content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px;
+    border-radius:50%; background:radial-gradient(circle, rgba(63,193,176,0.18), transparent 70%);
+  }
+  .eyebrow{color:var(--teal); font-weight:800; font-size:13px; letter-spacing:2.5px; margin-bottom:16px;}
+  header.hero h1{font-size:48px; line-height:1.12; max-width:720px; font-weight:800;}
+  header.hero p.sub{margin-top:20px; font-size:17px; color:#C9D3DC; max-width:560px;}
+  .hero-btns{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--orange); color:#fff; padding:14px 26px; border-radius:7px; font-weight:700; font-size:15px;
+    display:inline-block; border:none; cursor:pointer;
+  }
+  .btn-secondary{
+    border:1.5px solid rgba(255,255,255,0.35); color:#fff; padding:13px 26px; border-radius:7px; font-weight:700; font-size:15px;
+    display:inline-block;
+  }
+  .hero-strip{margin-top:56px; display:flex; gap:34px; flex-wrap:wrap; font-size:13px; color:#9FB0BE;}
+  .hero-strip b{color:#fff; display:block; font-size:22px; font-weight:800;}
+
+  /* SECTION generic */
+  section{padding:80px 0;}
+  .section-label{color:var(--orange); font-weight:800; font-size:12.5px; letter-spacing:2px; margin-bottom:10px;}
+  h2.section-title{font-size:32px; font-weight:800; color:var(--navy); max-width:600px;}
+  p.section-sub{margin-top:14px; color:var(--gray); font-size:15.5px; max-width:560px;}
+
+  /* ABOUT */
+  .about-grid{margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .about-photo{
+    background:var(--light); border-radius:16px; height:320px; display:flex; align-items:center; justify-content:center;
+    color:var(--gray); font-size:14px; font-weight:600; text-align:center; padding:20px;
+    border:1.5px dashed #D5DBE1;
+  }
+  .about-text p{color:var(--gray); font-size:15px; margin-bottom:14px;}
+  .about-text .stats{display:flex; gap:34px; margin-top:26px;}
+  .about-text .stats div b{display:block; font-size:24px; color:var(--navy); font-weight:800;}
+  .about-text .stats div span{font-size:12px; color:var(--gray);}
+
+  /* SERVICES */
+  .services-grid{margin-top:46px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .svc-card{
+    background:var(--light); border-radius:12px; padding:28px 24px; transition:transform .15s ease;
+  }
+  .svc-card:hover{transform:translateY(-4px);}
+  .svc-num{color:var(--teal); font-weight:800; font-size:13px; letter-spacing:1px; margin-bottom:14px;}
+  .svc-card h3{font-size:18px; color:var(--navy); margin-bottom:8px;}
+  .svc-card p{font-size:13.5px; color:var(--gray);}
+
+  /* WHY / PROCESS */
+  .band{background:var(--navy); color:#fff;}
+  .band h2.section-title{color:#fff;}
+  .band p.section-sub{color:#B9C6D1;}
+  .process-row{margin-top:50px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .p-step{flex:1; min-width:150px; text-align:left;}
+  .p-step .n{
+    width:42px; height:42px; border-radius:50%; background:rgba(63,193,176,0.15); color:var(--teal);
+    display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:14px; font-size:16px;
+  }
+  .p-step h4{font-size:15px; margin-bottom:6px;}
+  .p-step p{font-size:12.5px; color:#9FB0BE;}
+
+  /* PRICING */
+  .pricing-grid{margin-top:46px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .plan{border:1px solid #E5E9ED; border-radius:14px; padding:30px 26px;}
+  .plan.featured{background:var(--navy); color:#fff; border:none; position:relative; transform:scale(1.03);}
+  .plan .tag-pop{position:absolute; top:-13px; right:24px; background:var(--orange); color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:20px;}
+  .plan h3{font-size:16px; margin-bottom:10px; color:var(--navy);}
+  .plan.featured h3{color:#fff;}
+  .plan .price{font-size:30px; font-weight:800; color:var(--navy); margin-bottom:4px;}
+  .plan.featured .price{color:var(--teal);}
+  .plan .price-note{font-size:12px; color:var(--gray); margin-bottom:22px;}
+  .plan.featured .price-note{color:#B9C6D1;}
+  .plan ul{list-style:none;}
+  .plan li{font-size:13.5px; padding:6px 0 6px 22px; position:relative; color:#333;}
+  .plan.featured li{color:#E4E9ED;}
+  .plan li:before{content:"✓"; position:absolute; left:0; color:var(--orange); font-weight:800;}
+
+  /* TESTIMONIALS */
+  .testi-banner{
+    background:#FFF4EC; border:1px solid #F5D9C4; border-radius:10px; padding:14px 20px;
+    font-size:13px; color:#8A4A22; margin-top:40px; display:flex; align-items:center; gap:10px;
+  }
+  .testi-grid{margin-top:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .testi-card{
+    background:var(--light); border-radius:12px; padding:26px; position:relative;
+    border:1px dashed #D5DBE1;
+  }
+  .testi-card .stars{color:#F5B301; font-size:14px; margin-bottom:12px;}
+  .testi-card p.quote{font-size:13.5px; color:#333; margin-bottom:16px; font-style:italic;}
+  .testi-card .who{display:flex; align-items:center; gap:10px;}
+  .testi-card .avatar{
+    width:36px; height:36px; border-radius:50%; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;
+  }
+  .testi-card .who b{display:block; font-size:13px; color:var(--navy);}
+  .testi-card .who span{font-size:11.5px; color:var(--gray);}
+  .testi-card .sample-tag{
+    position:absolute; top:14px; right:14px; font-size:9.5px; font-weight:800; letter-spacing:0.5px;
+    color:var(--orange); background:#fff; padding:3px 8px; border-radius:20px; border:1px solid #F0C7AC;
+  }
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid #E5E9ED; padding:22px 0;}
+  .faq-item h4{font-size:15.5px; color:var(--navy); margin-bottom:8px;}
+  .faq-item p{font-size:13.5px; color:var(--gray);}
+
+  /* CONTACT */
+  .contact-band{background:var(--light);}
+  .contact-box{
+    margin-top:40px; background:var(--navy); border-radius:16px; padding:50px; color:#fff;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;
+  }
+  .contact-box h3{font-size:24px; font-weight:800; max-width:420px;}
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .contact-details{margin-top:36px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .cdetail{background:#fff; border:1px solid #E5E9ED; border-radius:12px; padding:22px;}
+  .cdetail .lbl{font-size:11.5px; font-weight:800; color:var(--teal); letter-spacing:1px; margin-bottom:8px;}
+  .cdetail .val{font-size:15px; color:var(--navy); font-weight:700;}
+
+  footer{background:var(--navy-deep); color:#8FA0AF; padding:28px 0; font-size:12.5px; text-align:center;}
+
+  @media(max-width:800px){
+    .nav-links{display:none;}
+    header.hero h1{font-size:34px;}
+    .services-grid, .pricing-grid, .testi-grid, .contact-details{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .plan.featured{transform:none;}
+    .process-row{flex-direction:column;}
+    .contact-box{flex-direction:column; text-align:center; align-items:center;}
+  }
+
+  .about-photo {
+  width: 300px;
+  height: 350px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.why-section {
+  width: 100%;
+  padding: 110px 0;
+  background: #ffffff;
+}
+
+.why-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Header */
+
+.why-heading {
+  max-width: 680px;
+  margin-bottom: 70px;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: #2563eb;
+}
+
+.why-heading h2 {
+  margin: 0 0 20px;
+
+  font-size: clamp(38px, 5vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+
+  color: #111827;
+}
+
+.why-heading p {
+  margin: 0;
+
+  font-size: 17px;
+  line-height: 1.7;
+
+  color: #6b7280;
+}
+
+/* List */
+
+.why-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 80px;
+  row-gap: 0;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Individual item */
+
+.why-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+
+  padding: 38px 0;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Number */
+
+.why-number {
+  padding-top: 3px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+
+  color: #2563eb;
+}
+
+/* Content */
+
+.why-text h3 {
+  margin: 0 0 10px;
+
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 650;
+
+  color: #111827;
+}
+
+.why-text p {
+  max-width: 420px;
+
+  margin: 0;
+
+  font-size: 15px;
+  line-height: 1.7;
+
+  color: #6b7280;
+}
+
+/* Hover */
+
+.why-item {
+  transition: transform 0.25s ease;
+}
+
+.why-item:hover {
+  transform: translateX(5px);
+}
+
+.why-item:hover .why-number {
+  color: #1d4ed8;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .why-container {
+    padding: 0 24px;
+  }
+
+  .why-list {
+    column-gap: 40px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .why-section {
+    padding: 75px 0;
+  }
+
+  .why-container {
+    padding: 0 20px;
+  }
+
+  .why-heading {
+    margin-bottom: 45px;
+  }
+
+  .why-heading h2 {
+    font-size: 38px;
+  }
+
+  .why-list {
+    grid-template-columns: 1fr;
+  }
+
+  .why-item {
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 30px 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Swetank Mishra<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Get a Free Quote</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">DIGITAL GROWTH PARTNER</div>
+    <h1>Websites, AI &amp; smart systems<br>for local businesses.</h1>
+    <p class="sub">I help restaurants, cafes, salons, gyms and local companies get online, get found on Google, and automate the busywork — all from one partner.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://wa.me/917654660220" target="_blank">Book a Free Consultation</a>
+      <a class="btn-secondary" href="#services">See Services</a>
+    </div>
+    <div class="hero-strip">
+      <div><b>1–2 wks</b>Typical launch time</div>
+      <div><b>6</b>Core services under one roof</div>
+      <div><b>24/7</b>AI chatbot support for your customers</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-label">ABOUT</div>
+    <h2 class="section-title">Why I started this</h2>
+    <div class="about-grid">
+      <div class="about-photo">
+  <img
+    src="https://media.licdn.com/dms/image/v2/D5603AQEoUsnddo6_rQ/profile-displayphoto-crop_800_800/B56aAL2AWUIEAI-/0/1786905102939?e=1788393600&v=beta&t=UqhHGqpl6-Dt3Z8cdSk1H0bFPyQa9yOoZKFnCqBgYIY"
+    alt="Profile Photo"
+  />
+</div>
+      <div class="about-text">
+        <p>Most local businesses — restaurants, cafes, salons, gyms — are doing great work but are close to invisible online. No website, no way to be found on Google, no easy way for customers to order or book.</p>
+        <p>I started this to be the one person a local business owner can call for all of it — from a simple website to AI tools that save hours of manual work every week — without needing five different freelancers.</p>
+        <div class="stats">
+          <div><b>6</b><span>Core services</span></div>
+          <div><b>1–2 wks</b><span>Avg. delivery</span></div>
+          <div><b>1:1</b><span>Direct support, no call centers</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:var(--light)">
+  <div class="wrap">
+    <div class="section-label">WHAT I OFFER</div>
+    <h2 class="section-title">Everything your business needs online, in one place</h2>
+    <p class="section-sub">No juggling five different freelancers. One partner for your website, visibility, and automation.</p>
+    <div class="services-grid">
+      <div class="svc-card" style="background:#fff"><div class="svc-num">01</div><h3>Websites</h3><p>Fast, mobile-first websites built to turn visitors into paying customers.</p></div>
+      <div class="svc-card" style="background:#fff"><div class="svc-num">02</div><h3>SEO</h3><p>Rank higher on Google so customers searching nearby find you first.</p></div>
+      <div class="svc-card" style="background:#fff"><div class="svc-num">03</div><h3>AI Chatbots</h3><p>A 24/7 WhatsApp or website chatbot that answers FAQs and takes bookings.</p></div>
+      <div class="svc-card" style="background:#fff"><div class="svc-num">04</div><h3>QR Ordering</h3><p>Contactless QR menus and ordering systems built for cafes and restaurants.</p></div>
+      <div class="svc-card" style="background:#fff"><div class="svc-num">05</div><h3>Automation</h3><p>Automate billing, inventory, reminders and other repetitive admin work.</p></div>
+      <div class="svc-card" style="background:#fff"><div class="svc-num">06</div><h3>IT Support &amp; Consulting</h3><p>Ongoing tech support and growth strategy, on call whenever you need it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="band">
+  <div class="wrap">
+    <div class="section-label" style="color:var(--teal)">HOW IT WORKS</div>
+    <h2 class="section-title">From first call to going live</h2>
+    <p class="section-sub">A simple five-step process, start to finish.</p>
+    <div class="process-row">
+      <div class="p-step"><div class="n">1</div><h4>Discovery Call</h4><p>We talk about your business and what's slowing you down.</p></div>
+      <div class="p-step"><div class="n">2</div><h4>Proposal &amp; Quote</h4><p>You get a clear, itemized quote — no surprises later.</p></div>
+      <div class="p-step"><div class="n">3</div><h4>Design &amp; Build</h4><p>I build your website, chatbot, or system while you run your business.</p></div>
+      <div class="p-step"><div class="n">4</div><h4>Launch &amp; Train</h4><p>We go live, and I walk your team through how everything works.</p></div>
+      <div class="p-step"><div class="n">5</div><h4>Ongoing Support</h4><p>Monthly support to keep things running and growing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-label">PACKAGES</div>
+    <h2 class="section-title">Simple, transparent pricing</h2>
+    <p class="section-sub">Pick a starting point — every package can be customized to your business.</p>
+    <div class="pricing-grid">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">₹6,000</div>
+        <div class="price-note">One-time</div>
+        <ul>
+          <li>5-page website</li>
+          <li>Mobile optimized</li>
+          <li>Google Maps + contact form</li>
+          <li>1 round of edits</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <div class="tag-pop">Most Popular</div>
+        <h3>Growth</h3>
+        <div class="price">₹15,000</div>
+        <div class="price-note">One-time + ₹1,500/mo</div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Basic SEO setup</li>
+          <li>WhatsApp chatbot</li>
+          <li>QR menu / ordering page</li>
+          <li>1 month free support</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Complete</h3>
+        <div class="price">₹25,000+</div>
+        <div class="price-note">One-time + ₹2,500/mo</div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Ongoing SEO</li>
+          <li>1 AI automation workflow</li>
+          <li>Monthly performance report</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- <section id="testimonials" style="background:var(--light)">
+  <div class="wrap">
+    <div class="section-label">CLIENT REVIEWS</div>
+    <h2 class="section-title">What clients say</h2>
+    <div class="testi-banner">
+      ⚠️ These are placeholder examples showing where reviews will go — swap in real client quotes once your first projects wrap up. Don't publish this section with invented names/quotes.
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="sample-tag">SAMPLE</div>
+        <div class="stars">★★★★★</div>
+        <p class="quote">"[Replace with a real quote from a client about their experience.]"</p>
+        <div class="who">
+          <div class="avatar">?</div>
+          <div><b>[Client Name]</b><span>[Business Name]</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="sample-tag">SAMPLE</div>
+        <div class="stars">★★★★★</div>
+        <p class="quote">"[Replace with a real quote — mention a specific result, e.g. more orders or bookings.]"</p>
+        <div class="who">
+          <div class="avatar">?</div>
+          <div><b>[Client Name]</b><span>[Business Name]</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="sample-tag">SAMPLE</div>
+        <div class="stars">★★★★★</div>
+        <p class="quote">"[Replace with a real quote about the process — speed, communication, etc.]"</p>
+        <div class="who">
+          <div class="avatar">?</div>
+          <div><b>[Client Name]</b><span>[Business Name]</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+<section class="why-section">
+  <div class="why-container">
+
+    <div class="why-heading">
+      <span class="section-label">WHY WORK WITH US</span>
+
+      <h2>Why work with us</h2>
+
+      <p>
+        We combine modern technology with practical thinking to build
+        solutions that are designed around your business.
+      </p>
+    </div>
+
+    <div class="why-list">
+
+      <div class="why-item">
+        <div class="why-number">01</div>
+
+        <div class="why-text">
+          <h3>Built Around Your Needs</h3>
+          <p>
+            No unnecessary features or complicated solutions.
+            We build what your business actually needs.
+          </p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-number">02</div>
+
+        <div class="why-text">
+          <h3>Modern Technology</h3>
+          <p>
+            We use modern tools and technologies to build fast,
+            reliable, and scalable digital products.
+          </p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-number">03</div>
+
+        <div class="why-text">
+          <h3>Direct Collaboration</h3>
+          <p>
+            Work directly with the people building your product —
+            fewer layers, faster decisions.
+          </p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-number">04</div>
+
+        <div class="why-text">
+          <h3>Long-Term Thinking</h3>
+          <p>
+            We don't just launch and disappear. We build solutions
+            that can grow with your business.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common questions</h2>
+    <div style="margin-top:30px; max-width:760px;">
+      <div class="faq-item">
+        <h4>How long does a website take to build?</h4>
+        <p>Most Starter and Growth websites are live within 1–2 weeks of kickoff, depending on how quickly you share content and feedback.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do I need to know anything technical?</h4>
+        <p>No. I handle the setup end-to-end and walk you through how to make basic updates yourself after launch.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if I just want a chatbot or QR ordering, not a full website?</h4>
+        <p>That's fine — every service can be bought on its own. The packages are a starting point, not a requirement.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is there a contract or can I cancel monthly support anytime?</h4>
+        <p>Monthly support is month-to-month — no long-term lock-in. Cancel anytime with notice.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do you work with businesses outside Delhi?</h4>
+        <p>Yes — most of the work (website, SEO, chatbots) can be done remotely over calls and WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-band">
+  <div class="wrap">
+    <div class="section-label">GET STARTED</div>
+    <h2 class="section-title">Let's grow your business online</h2>
+    <div class="contact-box">
+      <h3>Book a free 15-minute consultation — no obligation.</h3>
+      <div class="contact-links">
+        <a class="btn-primary" href="https://wa.me/917654660220" target="_blank">WhatsApp Me</a>
+        <a class="btn-secondary" href="mailto:swetankmishra333@gmail.com">Email Me</a>
+      </div>
+    </div>
+    <div class="contact-details">
+      <div class="cdetail"><div class="lbl">WHATSAPP / PHONE</div><div class="val">+91 76546 60220</div></div>
+      <div class="cdetail"><div class="lbl">EMAIL</div><div class="val">swetankmishra333@gmail.com</div></div>
+      <div class="cdetail"><div class="lbl">INSTAGRAM</div><div class="val">@[your.handle]</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Swetank — Digital Growth Partner. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
